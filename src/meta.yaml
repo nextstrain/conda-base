@@ -29,7 +29,8 @@ requirements:
     #
     # XXX TODO: Include fauna?
     #
-    - augur
+    # XXX TODO: Remove temporary pin for Augur added to prevent it from downgrading
+    - augur >=34.3.0
     - auspice
     - evofr
     - nextalign
