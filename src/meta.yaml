@@ -29,14 +29,14 @@ requirements:
     #
     # XXX TODO: Include fauna?
     #
-    # XXX TODO: Remove temporary pin for Augur added to prevent it from downgrading
+    # XXX TODO: Remove temporary pin for Augur, Auspice, and Nextstrain-CLI, added to prevent it from downgrading
     - augur >=34.3.0
-    - auspice
+    - auspice >=3.2.0
     - evofr
     - nextalign
     - nextclade2
     - nextclade
-    - nextstrain-cli
+    - nextstrain-cli >=11.1.2
     - pathogen-embed
     - treeknit
 
