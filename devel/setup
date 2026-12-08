@@ -33,6 +33,9 @@ create() {
         csv-diff
         curl
         wget
+
+        # for parsing latest_version during build
+        jq
     )
 
     log "Creating new env with packages: ${pkgs[*]}"
