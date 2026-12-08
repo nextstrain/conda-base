@@ -11,6 +11,15 @@ main() {
     export PATH="$env/bin:$PATH"
     export VERSION="${VERSION:-$(./devel/generate-version)}"
 
+    # Set upper version pins for packages unless already set
+    AUGUR_VERSION="${AUGUR_VERSION:-$(latest_version bioconda augur)}"
+    AUSPICE_VERSION="${AUSPICE_VERSION:-$(latest_version bioconda auspice)}"
+    NEXTSTRAIN_CLI_VERSION="${NEXTSTRAIN_CLI_VERSION:-$(latest_version bioconda nextstrain-cli)}"
+    # Export separately so that any network errors do not get masked
+    export AUGUR_VERSION
+    export AUSPICE_VERSION
+    export NEXTSTRAIN_CLI_VERSION
+
     # Set CONDA_SUBDIR unless it's already set.
     CONDA_SUBDIR="${CONDA_SUBDIR:-$(./devel/conda-subdir)}"
     export CONDA_SUBDIR
@@ -73,6 +82,13 @@ build() {
        --croot ./build \
        "$recipe_dir" \
        "$@"
+}
+
+latest_version() {
+    local channel="$1"
+    local package="$2"
+
+    curl -fsSL "https://api.anaconda.org/package/${channel}/${package}" | jq -r '.latest_version'
 }
 
 main "$@"
