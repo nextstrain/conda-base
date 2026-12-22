@@ -30,13 +30,13 @@ requirements:
     # XXX TODO: Include fauna?
     #
     # Interpolate pins for Augur, Auspice, and Nextstrain-CLI to prevent them from downgrading
-    - augur {{ ">={}".format(environ['AUGUR_VERSION']) if environ.get('AUGUR_VERSION') }}
-    - auspice {{ ">={}".format(environ['AUSPICE_VERSION']) if environ.get('AUSPICE_VERSION') }}
+    - augur {{ "=={}".format(environ['AUGUR_VERSION']) if environ.get('AUGUR_VERSION') }}
+    - auspice {{ "=={}".format(environ['AUSPICE_VERSION']) if environ.get('AUSPICE_VERSION') }}
     - evofr
     - nextalign
     - nextclade2
     - nextclade
-    - nextstrain-cli {{ ">={}".format(environ['NEXTSTRAIN_CLI_VERSION']) if environ.get('NEXTSTRAIN_CLI_VERSION') }}
+    - nextstrain-cli {{ "=={}".format(environ['NEXTSTRAIN_CLI_VERSION']) if environ.get('NEXTSTRAIN_CLI_VERSION') }}
     - pathogen-embed
     - treeknit
 

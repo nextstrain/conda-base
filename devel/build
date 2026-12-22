@@ -11,7 +11,7 @@ main() {
     export PATH="$env/bin:$PATH"
     export VERSION="${VERSION:-$(./devel/generate-version)}"
 
-    # Set upper version pins for packages unless already set
+    # Set exact version pins for packages unless already set
     AUGUR_VERSION="${AUGUR_VERSION:-$(latest_version bioconda augur)}"
     AUSPICE_VERSION="${AUSPICE_VERSION:-$(latest_version bioconda auspice)}"
     NEXTSTRAIN_CLI_VERSION="${NEXTSTRAIN_CLI_VERSION:-$(latest_version bioconda nextstrain-cli)}"
