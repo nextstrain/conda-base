@@ -29,14 +29,14 @@ requirements:
     #
     # XXX TODO: Include fauna?
     #
-    # XXX TODO: Remove temporary pin for Augur, Auspice, and Nextstrain-CLI, added to prevent it from downgrading
-    - augur >=34.3.0
-    - auspice >=3.2.0
+    # Interpolate pins for Augur, Auspice, and Nextstrain-CLI to prevent them from downgrading
+    - augur =={{ environ['AUGUR_VERSION'] }}
+    - auspice =={{ environ['AUSPICE_VERSION'] }}
     - evofr
     - nextalign
     - nextclade2
     - nextclade
-    - nextstrain-cli >=11.1.2
+    - nextstrain-cli =={{ environ['NEXTSTRAIN_CLI_VERSION'] }}
     - pathogen-embed
     - treeknit
 
